@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mie Gacoan - Dashboard Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="app-logo">Mie Gacoan</div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#" class="nav-item active" data-target="beranda">
+                            <i class="fas fa-home"></i>
+                            <span>Beranda</span>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-item dropdown-toggle" id="dataDropdown">
+                            <i class="fas fa-utensils"></i>
+                            <span>Manajemen Data</span>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </a>
+                        <ul class="dropdown-menu" id="dataSubmenu">
+                            <li><a href="#" class="submenu-item" data-target="dataMenu">Data Menu Produk</a></li>
+                            <li><a href="#" class="submenu-item" data-target="dataPesanan">Data Pesanan</a></li>
+                            <li><a href="#" class="submenu-item" data-target="dataPegawai">Data Pegawai</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <button class="toggle-btn" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+                <div class="header-title">Dashboard Operasional</div>
+                <div class="user-profile">Halo, Admin Gacoan</div>
+            </header>
+
+            <section class="content-section" id="berandaContent">
+                <h2>Ringkasan Harian Mie Gacoan</h2>
+                <p>Monitor performa dan kelola inventaris di sini.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-fire icon-mie"></i>
+                        <h3>Total Menu</h3>
+                        <p id="totalMenu">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart icon-pesanan"></i>
+                        <h3>Pesanan Hari Ini</h3>
+                        <p id="totalPesanan">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users icon-pegawai"></i>
+                        <h3>Jumlah Pegawai</h3>
+                        <p id="totalPegawai">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section hidden" id="dataMenuContent">
+                <h2>Kelola Menu Produk</h2>
+                <div class="data-box animated-data" data-animation="menu">
+                    <h3>Input Menu Baru</h3>
+                    <form class="data-form" id="menuForm">
+                        <input type="text" id="menuNama" placeholder="Nama Menu (Contoh: Mie Gacoan Level 3)" required>
+                        <input type="number" id="menuHarga" placeholder="Harga (Rp)" required>
+                        <select id="menuKategori" required>
+                            <option value="" disabled selected>Pilih Kategori</option>
+                            <option value="Mie">Mie Pedas</option>
+                            <option value="Dimsum">Dimsum</option>
+                            <option value="Minuman">Minuman</option>
+                        </select>
+                        <button type="submit" class="btn-add"><i class="fas fa-plus"></i> Tambah Menu</button>
+                    </form>
+                    
+                    <h3>Daftar Menu Saat Ini</h3>
+                    <table class="data-table" id="menuTable">
+                        <thead>
+                            <tr>
+                                <th>Nama Menu</th>
+                                <th>Kategori</th>
+                                <th>Harga (Rp)</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-section hidden" id="dataPesananContent">
+                <h2>Data Pesanan Masuk</h2>
+                <div class="data-box animated-data" data-animation="pesanan">
+                     <h3>Input Pesanan Manual</h3>
+                    <form class="data-form" id="pesananForm">
+                        <select id="pesananMenu" required>
+                            <option value="" disabled selected>Pilih Menu</option>
+                            </select>
+                         <input type="number" id="pesananJumlah" placeholder="Jumlah" required>
+                        <button type="submit" class="btn-add"><i class="fas fa-plus"></i> Tambah Pesanan</button>
+                    </form>
+                    
+                    <h3>Daftar Pesanan Hari Ini</h3>
+                    <table class="data-table" id="pesananTable">
+                        <thead>
+                            <tr><th>No. Pesanan</th><th>Menu</th><th>Jumlah</th><th>Status</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-section hidden" id="dataPegawaiContent">
+                <h2>Kelola Data Pegawai</h2>
+                <div class="data-box animated-data" data-animation="pegawai">
+                    <h3>Input Data Pegawai</h3>
+                    <form class="data-form" id="pegawaiForm">
+                        <input type="text" id="pegawaiNama" placeholder="Nama Lengkap" required>
+                        <select id="pegawaiPosisi" required>
+                            <option value="" disabled selected>Pilih Posisi</option>
+                            <option value="Koki">Koki</option>
+                            <option value="Kasir">Kasir</option>
+                            <option value="Pelayan">Pelayan</option>
+                        </select>
+                        <button type="submit" class="btn-add"><i class="fas fa-plus"></i> Tambah Pegawai</button>
+                    </form>
+                    
+                    <h3>Daftar Pegawai Aktif</h3>
+                    <table class="data-table" id="pegawaiTable">
+                        <thead>
+                            <tr><th>Nama</th><th>Posisi</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="main-footer">
+                <p>&copy; 2025 Mie Gacoan. Dibuat oleh **Kelompok 5**.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
